@@ -1,3 +1,7 @@
+@font-face{font-family:"Dela Gothic One";font-weight:400;font-display:swap;src:url(/fonts/dela-gothic-one-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:500;font-display:swap;src:url(/fonts/figtree-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:700;font-display:swap;src:url(/fonts/figtree-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Figtree;font-weight:800;font-display:swap;src:url(/fonts/figtree-latin-800-normal.woff2) format("woff2")}
 /* One palette in both themes: the scene is always bright polar day. */
 :root{color-scheme:light;--ink:#08263d;--snow:#fff;--ice:#d3eefb;--sea:#1587bd;--flag:#ff6a2b;--gold:#ffc72e;
 --top:calc(12px + env(safe-area-inset-top,0px));--side:max(16px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));--bot:max(16px,env(safe-area-inset-bottom,0px))}
@@ -37,14 +41,18 @@ button:active{transform:translateY(2px)}
 .how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:14px;font-weight:700;text-align:center;line-height:1.25}
 .how svg{display:block;margin:0 auto 4px;width:40px;height:26px}
 .row{display:flex;gap:10px}.row button{flex:1;padding:0 8px}
-#buzz{background:none;min-height:44px;font-size:15px;font-weight:700;justify-self:center}
+.extras{display:flex;justify-content:center;gap:8px}
+.extras:not(:has(button:not([hidden]))){display:none}
+#buzz,#install{min-height:44px;font-size:15px;font-weight:700}
+#buzz{background:none}
+#installtip{margin:0;font-size:15px;text-align:center}
 @media (min-width:680px) and (min-aspect-ratio:1/1){
   .screen{justify-content:center;gap:26px;padding-left:max(5vw,24px)}
   #menu,#over{right:auto;width:clamp(320px,42vw,440px);background:#fff;padding-inline:clamp(20px,3vw,40px)}
   #menu .panel,#over .panel{margin-inline:0;padding:0;border-radius:0}
 }
 @media (max-height:720px) and (max-width:679px){.how{display:none}.panel{gap:10px}#buzz{min-height:40px}}
-@media (max-height:480px){.how,#buzz{display:none}.screen{gap:10px}#menu h1{font-size:30px;max-width:none}.panel{padding:12px;gap:9px}.go{min-height:48px}}
+@media (max-height:480px){.how,.extras,#installtip{display:none}.screen{gap:10px}#menu h1{font-size:30px;max-width:none}.panel{padding:12px;gap:9px}.go{min-height:48px}}
 #over{justify-content:flex-end}#hold{justify-content:center;background:#08263d66}
 #over h2,#hold h2{font-size:30px}
 #why{margin:6px 0 0}

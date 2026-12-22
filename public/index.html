@@ -8,10 +8,14 @@
 <meta property="og:title" content="Husky on thin ice">
 <meta property="og:description" content="Outrun a leopard seal in this low-poly 3D endless runner.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Husky">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" href="/fonts/dela-gothic-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
@@ -40,7 +44,11 @@
       <div><svg viewBox="0 0 40 26"><path d="M20 1 32 13h-7v12H15V13H8z" fill="#1587bd"/></svg><span data-t="Swipe up to jump" data-k="Up key or space jumps"></span></div>
       <div><svg viewBox="0 0 40 26"><path d="M20 25 8 13h7V1h10v12h7z" fill="#1587bd"/></svg><span data-t="Swipe down to slide" data-k="Down key slides"></span></div>
     </div>
-    <button id="buzz" aria-pressed="true">Vibration on</button>
+    <p id="installtip" hidden>In your browser’s Share menu, choose <b>Add to Home Screen</b>.</p>
+    <div class="extras">
+      <button id="install" hidden>Install app</button>
+      <button id="buzz" aria-pressed="true">Vibration on</button>
+    </div>
   </div>
 </section>
 
@@ -59,5 +67,6 @@
 
 <script src="/vendor/three-0.160.0.min.js"></script>
 <script src="/game.js"></script>
+<script src="/pwa.js"></script>
 </body>
 </html>
