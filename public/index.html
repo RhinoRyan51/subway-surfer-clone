@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Husky on thin ice</title>
+<meta name="description" content="Steer a husky down three lanes of Antarctic ice and outrun a leopard seal. A low-poly 3D endless runner for phones and desktop.">
+<meta name="theme-color" content="#36a9ea">
+<meta property="og:title" content="Husky on thin ice">
+<meta property="og:description" content="Outrun a leopard seal in this low-poly 3D endless runner.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Figtree:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Husky running along the ice shelf"></canvas>
+
+<section id="hud" hidden aria-label="Run status">
+  <header>
+    <div><div id="score" class="num">0</div><div id="metres">0 m</div></div>
+    <div id="fishbox" class="num"><svg viewBox="0 0 28 18" aria-label="Golden fish"><path d="M1 9 8 2h8l6 7-6 7H8z" fill="#ffc72e"/><path d="m20 9 8-7v14z" fill="#f09a10"/><path d="M1 9h21l-6 7H8z" fill="#f5b01c"/><circle cx="7" cy="7.5" r="1.4" fill="#08263d"/></svg><span id="fish">0</span></div>
+    <button id="pause" aria-label="Pause"><svg width="18" height="20" aria-hidden="true"><path d="M2 1h5v18H2zM11 1h5v18h-5z" fill="#08263d"/></svg></button>
+  </header>
+  <div id="danger" hidden>Seal close! Don’t trip<div><i id="dbar"></i></div></div>
+  <div id="toast" class="num" role="status"></div>
+</section>
+
+<section id="menu" class="screen">
+  <h1>Husky on thin ice</h1>
+  <div class="panel">
+    <div id="levels" role="group" aria-label="Difficulty">
+      <button data-d="easy">Easy</button><button data-d="normal">Normal</button><button data-d="hard">Hard</button>
+    </div>
+    <p id="about"></p>
+    <button id="play" class="go" disabled>Loading the ice…</button>
+    <div class="how">
+      <div><svg viewBox="0 0 40 26"><path d="M2 13 12 4v6h16V4l10 9-10 9v-6H12v6z" fill="#1587bd"/></svg><span data-t="Swipe sideways to dodge" data-k="Left and right keys dodge"></span></div>
+      <div><svg viewBox="0 0 40 26"><path d="M20 1 32 13h-7v12H15V13H8z" fill="#1587bd"/></svg><span data-t="Swipe up to jump" data-k="Up key or space jumps"></span></div>
+      <div><svg viewBox="0 0 40 26"><path d="M20 25 8 13h7V1h10v12h7z" fill="#1587bd"/></svg><span data-t="Swipe down to slide" data-k="Down key slides"></span></div>
+    </div>
+    <button id="buzz" aria-pressed="true">Vibration on</button>
+  </div>
+</section>
+
+<section id="over" class="screen" hidden>
+  <div class="panel">
+    <div><h2 id="what"></h2><p id="why"></p></div>
+    <div id="final"><span id="fscore" class="num"></span><span id="fbest"></span><span id="fnew">New best</span></div>
+    <p id="fline"></p>
+    <button id="again" class="go">Run again</button>
+    <button id="change">Change level</button>
+  </div>
+</section>
+<section id="hold" class="screen" hidden>
+  <div class="panel"><h2>Paused</h2><button id="resume" class="go">Keep running</button><button id="quit">End run</button></div>
+</section>
+
+<script src="/vendor/three-0.160.0.min.js"></script>
+<script src="/game.js"></script>
+</body>
+</html>
